@@ -11,6 +11,9 @@ where `TCI_le` is the index with respect to latent heat flux, `beta_le` is the s
 
 Running this recipe will output for each dataset in the recipe (see below) (i) a netCDF file containing spatial fields of TCI for each season, (ii) a plots of TCI for each season:
 
+[[images/CMIP5_HadGEM2-A_amip_r1i1p1_tci_1980_2000.png]]
+[[images/CMIP5_BNU-ESM_amip_r1i1p1_tci_1980_2000.png]]
+
 ## ESMValTool recipe
 
 The recipe for this diagnostic is `porcpy/recipes/recipe_tci.yml`.  It requires the following CMOR variables:
