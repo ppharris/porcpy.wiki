@@ -7,9 +7,9 @@ This repository provides code for calculating several diagnostics useful for eva
 
 The diagnostics provided by this tool currently are,
 
-1. **Terrestrial Coupling Index** between soil moisture and land surface heat fluxes, based on [Dirmeyer (2011)](#References).
-2. **Relative Warming Rate** between land surface and near surface air temperatures during dry spells, based on [Gallego-Elvira et al (2019)](#References).
-3. **Hot day occurrence**, which looks at the frequency of temperature extremes as a function of antecedent precipitation.
+1. **[[Terrestrial Coupling Index]]** between soil moisture and land surface heat fluxes, based on [Dirmeyer (2011)](#References).
+2. **[[Relative Warming Rate]]** between land surface and near surface air temperatures during dry spells, based on [Gallego-Elvira et al (2019)](#References).
+3. **[[Hot day occurrence]]**, which looks at the frequency of temperature extremes as a function of antecedent precipitation.
 
 These diagnostics are implemented as recipes to [ESMValTool](https://www.esmvaltool.org) version 2 ([Righi et al, 2020](#References)), so they can be run on CMIP5 and CMIP6 model outputs, or on any [CMOR-compliant](https://pcmdi.github.io/cmor-site/) NetCDF files.  The diagnostics are written in Python 3; they are not compatible with Python 2.7.
 
