@@ -1,4 +1,15 @@
 ## Overview
+This is a simple implementation of the terrestrial coupling index (TCI) described in Dirmeyer ([2011](https://doi.org/10.1029/2011GL048268)), which quantifies the strength of coupling between land and atmosphere owing to soil moisture.  Here the TCI corresponds to Eqn (1) of Dirmeyer (2011):
+
+    TCI_le = beta_le * sd_w
+
+where `TCI_le` is the index with respect to latent heat flux, `beta_le` is the slope of correlation between latent heat and soil moisture and `sd_w` is the standard deviation of soil moisture.  We calculate TCI for each meteorological season (DJF, MAM, JJA, SON) from monthly model outputs, so the index represents a mixture of inter-annual and intra-seasonal variability.  We integrate soil moisture over the top 1 m as an approximation of the root zone (more specifically, over model soil layers that are entirely within the top 1 m).
+
+* Dirmeyer (2011) The terrestrial segment of soil moisture–climate coupling, Geophys. Res. Letts., 38(16), https://doi.org/10.1029/2011GL048268.
+
+## Outputs
+
+Running this recipe will output for each dataset in the recipe (see below) (i) a netCDF file containing spatial fields of TCI for each season, (ii) a plots of TCI for each season:
 
 ## ESMValTool recipe
 
