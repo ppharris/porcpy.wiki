@@ -24,7 +24,10 @@ The recipe for this diagnostic is `porcpy/recipes/recipe_rwr.yml`.  It require t
 * `rsds`: Surface Downwelling Shortwave Radiation (W m-2)
 * `rsdscs`: Surface Downwelling Clear-Sky Shortwave Radiation (W m-2)
 
-The recipe defaults to calculating daily total precipitation from 0900 to 0900 LT and interpolating other variables to 1200 LT, but both of these changed in the recipe via `local_time` setting under the `pr` and `tas` variables.  Similarly, the analysis period is chosen by setting the `start_year` and `end_year` of the `tas` variable, and both years are _included_ in the analysis:
+and the following fixed field:
+* `sftlf`: Percentage of the grid  cell occupied by land (including lakes) (%)
+
+All calculations and output files are made on the native grid of the respective model; no spatial interpolation is performed on the data.  The recipe defaults to calculating daily total precipitation from 0900 to 0900 LT and interpolating other variables to 1200 LT, but both of these changed in the recipe via `local_time` setting under the `pr` and `tas` variables.  Similarly, the analysis period is chosen by setting the `start_year` and `end_year` of the `tas` variable, and both years are _included_ in the analysis:
 ```yaml
       tas: &var_opt
         start_year: 1979
