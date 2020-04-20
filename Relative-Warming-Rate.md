@@ -15,4 +15,31 @@ Running this recipe will output for each dataset in the recipe (i) netCDF files 
 [[images/CMIP5_CNRM-CM5_amip_r1i1p1_rwr.png]]
 
 ## ESMValTool Recipe
+
+The recipe for this diagnostic is `porcpy/recipes/recipe_rwr.yml`.  It require the following CMOR variables at a `3hr` frequency:
+
+* `pr`: Preipitation flux (kg m-2 s-1)
+* `tas`: Near-Surface Air Temperature (K)
+* `tslsi`: Surface Temperature Where Land or Sea Ice (K)
+* `rsds`: Surface Downwelling Shortwave Radiation (W m-2)
+* `rsdscs`: Surface Downwelling Clear-Sky Shortwave Radiation (W m-2)
+
+The recipe defaults to calculating daily total precipitation from 0900 to 0900 LT and interpolating other variables to 1200 LT, but both of these changed in the recipe via `local_time` setting under the `pr` and `tas` variables.  Similarly, the analysis period is chosen by setting the `start_year` and `end_year` of the `tas` variable, and both years are _included_ in the analysis:
+```yaml
+      tas: &var_opt
+        start_year: 1979
+        end_year: 1980
+        local_time: 12.0
+      pr:
+        local_time: 9.0
+```
+
+Input data are specified by lines in the `datasets` section of the recipe:
+```yaml
+datasets:
+  - {dataset: CNRM-CM5, project: CMIP5, exp: amip, ensemble: r1i1p1}
+  - {dataset: MIROC5, project: CMIP5, exp: amip, ensemble: r1i1p1}
+```
+Additional lines can be added for different models, experiments, and rip variants. A particular model can be included on multiple lines, e.g., for analysing different rip variants or experiments. Including lines more than once is likely to result in an error as the ESMValTool preprocessor will try to generate intermediate files with the same name but is not permitted to overwrite existing files.
+
 ## Main interface
