@@ -8,7 +8,11 @@ Global observation-based estimates of soil moisture and evapotranspiration have 
 
 * Gallego-Elvira et al (2019) Evaluation of Regional‐Scale Soil Moisture‐Surface Flux Dynamics in Earth System Models Based on Satellite Observations of Land Surface Temperature, Geophys. Res. Letts., 46, 5480-5488, https://doi.org/10.1029/2019GL082962
 
-
 ## Outputs
+
+Running this recipe will output for each dataset in the recipe (i) netCDF files containing daily input variables at 1200 LT, (ii) a text file of dry spell events and a netCDF file of a spatial field of RWR, and (iii) a standard plot of RWR:
+
+[[images/CMIP5_CNRM-CM5_amip_r1i1p1_rwr.png]]
+
 ## ESMValTool Recipe
 ## Main interface
